@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Shopping Assistant - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background-color: #f7f7f7;
+            margin: 0;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: auto; }
+        .card { background: white; border-radius: 10px; padding: 20px; margin-bottom: 20px; box-shadow: 0px 4px 8px rgba(0,0,0,0.1);}
+        .card-header { background: #f1f1f1; padding: 10px 20px; border-radius: 10px 10px 0 0;}
+        .btn { cursor: pointer; padding: 10px 20px; font-size: 16px; border-radius: 5px; border: none; margin: 5px;}
+        .btn-primary { background: #0d6efd; color: white; }
+        .btn-secondary { background: #6c757d; color: white; }
+        #voice-feedback { background: #e7f1ff; color: #0d6efd; padding: 10px; border-radius: 5px; margin-top: 10px; }
+        #voice-transcript { margin-top: 10px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; background: #f9f9f9; display: none; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1><i class="fas fa-microphone text-primary"></i> Voice Shopping Assistant</h1>
+    <p>Shop hands-free with voice commands. Perfect for busy shoppers and accessibility.</p>
+
+    <div class="card">
+        <div class="card-header"><i class="fas fa-list"></i> Voice Commands</div>
+        <div class="card-body">
+            <p>Search: "Search for [product]", "Find [category] items"</p>
+            <p>Cart: "Add [product] to cart", "Show my cart"</p>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><i class="fas fa-microphone"></i> Voice Control</div>
+        <div class="card-body">
+            <button id="start-btn" class="btn btn-primary">Start Listening</button>
+            <button id="stop-btn" class="btn btn-secondary" disabled>Stop Listening</button>
+
+            <div id="voice-feedback">Ready to listen for your voice commands</div>
+            <div id="voice-transcript"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><i class="fas fa-keyboard"></i> Text Search</div>
+        <div class="card-body">
+            <input type="text" id="search-box" placeholder="Search for products..." style="width:70%; padding:8px; font-size:16px;">
+            <button onclick="textSearch()" class="btn btn-primary">Search</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header"><i class="fas fa-universal-access"></i> Accessibility</div>
+        <div class="card-body">
+            <p>Audio feedback, keyboard navigation, screen reader support</p>
+        </div>
+    </div>
+</div>
+
+<script>
+    const startBtn = document.getElementById('start-btn');
+    const stopBtn = document.getElementById('stop-btn');
+    const feedback = document.getElementById('voice-feedback');
+    const transcript = document.getElementById('voice-transcript');
+
+    startBtn.addEventListener('click', () => {
+        feedback.innerText = "Listening...";
+        transcript.style.display = "block";
+        transcript.innerText = "User said: 'Search for shoes'";
+        startBtn.disabled = true;
+        stopBtn.disabled = false;
+    });
+
+    stopBtn.addEventListener('click', () => {
+        feedback.innerText = "Stopped listening";
+        startBtn.disabled = false;
+        stopBtn.disabled = true;
+    });
+
+    function textSearch() {
+        const query = document.getElementById('search-box').value;
+        alert("Searching for: " + query);
+    }
+</script>
+</body>
+</html>
